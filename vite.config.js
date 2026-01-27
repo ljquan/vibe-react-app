@@ -5,7 +5,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import path from 'path';
 var appVersion = process.env.VITE_APP_VERSION || '1.0.0';
 export default defineConfig({
-    base: '/vibe-react-app/',
+    base: './',
     root: 'src',
     envDir: '../',
     publicDir: '../public',
