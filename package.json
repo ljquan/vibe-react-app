@@ -27,9 +27,7 @@
     "version:minor": "npm version minor",
     "version:major": "npm version major",
     "prepare": "husky",
-    "test": "vitest",
-    "predeploy": "pnpm build",
-    "deploy": "gh-pages -d dist"
+    "test": "vitest"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
