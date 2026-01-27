@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, Link } from 'react-router-dom';
 import { Zap, Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -16,25 +16,25 @@ export function MainLayout() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 max-w-screen-2xl items-center mx-auto px-4 md:px-8">
           <div className="mr-4 flex">
-            <a className="mr-6 flex items-center space-x-2" href="/">
+            <Link className="mr-6 flex items-center space-x-2" to="/">
               <Zap className="h-6 w-6" />
               <span className="hidden font-bold sm:inline-block">
                 {t('app.title')}
               </span>
-            </a>
+            </Link>
             <nav className="flex items-center space-x-6 text-sm font-medium">
-              <a
+              <Link
                 className="transition-colors hover:text-foreground/80 text-foreground/60"
-                href="/docs"
+                to="/docs"
               >
                 {t('nav.docs')}
-              </a>
-              <a
+              </Link>
+              <Link
                 className="transition-colors hover:text-foreground/80 text-foreground/60"
-                href="/components"
+                to="/components"
               >
                 {t('nav.components')}
-              </a>
+              </Link>
             </nav>
           </div>
           <div className="flex flex-1 items-center justify-end space-x-2">
