@@ -105,20 +105,29 @@ function FeatureCard({
   icon,
   title,
   description,
+  href,
 }: {
   icon: React.ReactNode;
   title: string;
   description: string;
+  href?: string;
 }) {
   return (
-    <Card>
-      <CardHeader>
-        <div className="mb-2">{icon}</div>
-        <CardTitle className="text-lg">{title}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground">{description}</p>
-      </CardContent>
-    </Card>
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="block transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+    >
+      <Card className="h-full">
+        <CardHeader>
+          <div className="mb-2">{icon}</div>
+          <CardTitle className="text-lg">{title}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">{description}</p>
+        </CardContent>
+      </Card>
+    </a>
   );
 }
