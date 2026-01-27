@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Initial Bundle (Core)",
+    "path": "dist/assets/index-*.js",
+    "limit": "200 kB",
+    "gzip": true
+  },
+  {
+    "name": "CSS Bundle",
+    "path": "dist/assets/index-*.css",
+    "limit": "50 kB",
+    "gzip": true
+  },
+  {
+    "name": "Total Bundle",
+    "path": "dist/**/*.{js,css}",
+    "limit": "250 kB",
+    "gzip": true
+  }
+]

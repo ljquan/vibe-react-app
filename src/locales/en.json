@@ -1,0 +1,31 @@
+{
+  "app": {
+    "title": "Vibe Coding",
+    "built_with": "Built with ❤️ using Vibe Coding Template."
+  },
+  "nav": {
+    "home": "Home",
+    "docs": "Docs",
+    "components": "Components"
+  },
+  "home": {
+    "title": "Vibe React App",
+    "subtitle": "A modern, opinionated React starter template built for speed and developer experience.",
+    "features": {
+      "vite": "Vite",
+      "vite_desc": "Next Generation Frontend Tooling",
+      "react": "React",
+      "react_desc": "A JavaScript library for building user interfaces",
+      "typescript": "TypeScript",
+      "typescript_desc": "Typed JavaScript at Any Scale",
+      "tailwind": "Tailwind CSS",
+      "tailwind_desc": "Rapidly build modern websites without ever leaving your HTML",
+      "shadcn": "shadcn/ui",
+      "shadcn_desc": "Beautifully designed components built with Radix UI and Tailwind CSS",
+      "zustand": "Zustand",
+      "zustand_desc": "A small, fast and scalable bearbones state-management solution"
+    },
+    "get_started": "Get Started",
+    "view_on_github": "View on GitHub"
+  }
+}
