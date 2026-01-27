@@ -13,7 +13,7 @@ interface UserConfig extends ViteUserConfig {
 }
 
 export default defineConfig({
-  base: '/vibe-react-app/',
+  base: './',
   root: 'src',
   envDir: '../',
   publicDir: '../public',
