@@ -117,6 +117,16 @@ pnpm install
 - Manage global state with **Zustand** (`src/store`).
 - Use **path aliases** (`@/components`, `@/hooks`, etc.) for imports.
 
+## Documentation
+
+- [Getting Started](docs/GETTING_STARTED.md)
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Coding Standards](docs/CODING_STANDARDS.md)
+- [Best Practices](docs/BEST_PRACTICES.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+
+## Contributing
+
 ## License
 
 MIT
