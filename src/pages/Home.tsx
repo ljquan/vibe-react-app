@@ -10,6 +10,7 @@ import {
 import { useCounter } from '@hooks/useCounter';
 import { ArrowRight, Code, Component, Layout, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 export default function Home() {
   const { count, increment, decrement, reset } = useCounter();
@@ -26,11 +27,19 @@ export default function Home() {
             {t('home.subtitle')}
           </p>
           <div className="flex gap-4">
-            <Button size="lg">
-              {t('home.get_started')} <ArrowRight className="ml-2 h-4 w-4" />
+            <Button size="lg" asChild>
+              <Link to="/docs">
+                {t('home.get_started')} <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
-            <Button variant="outline" size="lg">
-              {t('home.view_on_github')}
+            <Button variant="outline" size="lg" asChild>
+              <a
+                href="https://github.com/ljquan/vibe-react-app"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t('home.view_on_github')}
+              </a>
             </Button>
           </div>
         </div>
@@ -41,21 +50,25 @@ export default function Home() {
           icon={<Zap className="h-10 w-10 text-primary" />}
           title={t('home.features.vite')}
           description={t('home.features.vite_desc')}
+          href="https://vitejs.dev"
         />
         <FeatureCard
           icon={<Component className="h-10 w-10 text-primary" />}
           title={t('home.features.shadcn')}
           description={t('home.features.shadcn_desc')}
+          href="https://ui.shadcn.com"
         />
         <FeatureCard
           icon={<Layout className="h-10 w-10 text-primary" />}
           title={t('home.features.tailwind')}
           description={t('home.features.tailwind_desc')}
+          href="https://tailwindcss.com"
         />
         <FeatureCard
           icon={<Code className="h-10 w-10 text-primary" />}
           title={t('home.features.typescript')}
           description={t('home.features.typescript_desc')}
+          href="https://www.typescriptlang.org"
         />
       </div>
 
