@@ -5,3 +5,4 @@ export {
   useEscapeKey,
   useClickOutsideOrEscape,
 } from './useClickOutside';
+export { useTheme } from './useTheme';
