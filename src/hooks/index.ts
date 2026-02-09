@@ -6,3 +6,4 @@ export {
   useClickOutsideOrEscape,
 } from './useClickOutside';
 export { useTheme } from './useTheme';
+export { useToast } from './use-toast';

@@ -11,7 +11,7 @@ import {
   buildHealthMap,
   isSupportedApiUrl,
   type ModelHealthStatus,
-} from '@services/llm/model-health-service';
+} from '@services/llm';
 
 export interface ModelHealthContextValue {
   /** 模型 ID 到健康状态的映射 */

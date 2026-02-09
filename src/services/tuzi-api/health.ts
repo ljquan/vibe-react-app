@@ -1,9 +1,10 @@
 /**
- * 模型健康状态服务
+ * 模型健康状态服务 - 集成到 tuzi-api
  *
  * 从 API 获取模型健康状态数据
  * 使用单例模式控制接口调用频率（最小间隔 1 分钟）
  */
+import { requestLogger } from '../request-logger';
 
 // 健康状态响应类型
 export interface ModelHealthResponse {
@@ -162,14 +163,32 @@ class ModelHealthFetcher {
     const startTime = now - intervalMinutes * 60;
 
     const url = `${this.apiStatusUrl}/api/history/aggregated?start_time=${startTime}&end_time=${now}&interval=60`;
+    const method = 'GET';
+    const logId = requestLogger.startRequest(method, url);
 
     try {
       const response = await fetch(url, {
-        method: 'GET',
+        method,
         headers: {
           Accept: 'application/json',
         },
       });
+
+      // Clone response to log body
+      const clone = response.clone();
+      let responseBody: unknown;
+      try {
+        const text = await clone.text();
+        try {
+          responseBody = JSON.parse(text);
+        } catch {
+          responseBody = text;
+        }
+      } catch {
+        responseBody = '[Failed to read response body]';
+      }
+
+      requestLogger.completeRequest(logId, response.status, responseBody);
 
       if (!response.ok) {
         console.warn(`[ModelHealthService] API returned ${response.status}`);
@@ -181,6 +200,7 @@ class ModelHealthFetcher {
       this.lastFetchTime = Date.now();
       return data;
     } catch (error) {
+      requestLogger.failRequest(logId, error);
       console.warn('[ModelHealthService] Failed to fetch health data:', error);
       return this.cachedData; // 失败时返回缓存数据
     }

@@ -1,14 +1,25 @@
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Zap, Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 export function MainLayout() {
   const { t, i18n } = useTranslation();
+  const location = useLocation();
 
   const toggleLanguage = () => {
     const newLang = i18n.language === 'en' ? 'zh' : 'en';
     i18n.changeLanguage(newLang);
+  };
+
+  const getLinkClass = (path: string) => {
+    const isActive =
+      location.pathname === path || (path !== '/' && location.pathname.startsWith(path));
+    return cn(
+      'transition-colors hover:text-foreground/80',
+      isActive ? 'text-foreground' : 'text-foreground/60'
+    );
   };
 
   return (
@@ -18,22 +29,17 @@ export function MainLayout() {
           <div className="mr-4 flex">
             <Link className="mr-6 flex items-center space-x-2" to="/">
               <Zap className="h-6 w-6" />
-              <span className="hidden font-bold sm:inline-block">
-                {t('app.title')}
-              </span>
+              <span className="hidden font-bold sm:inline-block">{t('app.title')}</span>
             </Link>
             <nav className="flex items-center space-x-6 text-sm font-medium">
-              <Link
-                className="transition-colors hover:text-foreground/80 text-foreground/60"
-                to="/docs"
-              >
+              <Link className={getLinkClass('/docs')} to="/docs">
                 {t('nav.docs')}
               </Link>
-              <Link
-                className="transition-colors hover:text-foreground/80 text-foreground/60"
-                to="/components"
-              >
+              <Link className={getLinkClass('/components')} to="/components">
                 {t('nav.components')}
+              </Link>
+              <Link className={getLinkClass('/api-test')} to="/api-test">
+                API 测试
               </Link>
             </nav>
           </div>

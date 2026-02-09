@@ -1,44 +1,35 @@
 /**
  * LLM Service Types
- * 定义 LLM 服务相关的类型
+ * 简化后的 LLM 服务类型，复用 tuzi-api 的基础类型
  */
 
-/**
- * Chat message role
- */
-export type ChatRole = 'user' | 'assistant' | 'system';
+// 从 tuzi-api 重新导出常用类型
+export type { ChatRole, ChatMessage, ChatAttachment } from '../tuzi-api/types';
 
 /**
- * Chat attachment (image/file)
- */
-export interface ChatAttachment {
-  type: 'image' | 'file' | 'video';
-  name: string;
-  mimeType: string;
-  /** Base64 encoded data */
-  data: string;
-}
-
-/**
- * Chat message for streaming
- */
-export interface ChatMessage {
-  role: ChatRole;
-  content: string;
-  /** Attachments (base64 encoded) */
-  attachments?: ChatAttachment[];
-}
-
-/**
- * Chat request parameters
+ * Chat request parameters - 应用层参数
  */
 export interface ChatParams {
   /** Chat history messages */
-  messages: ChatMessage[];
+  messages: Array<{
+    role: 'user' | 'assistant' | 'system';
+    content: string;
+    attachments?: Array<{
+      type: 'image' | 'file' | 'video';
+      name: string;
+      mimeType: string;
+      data: string;
+    }>;
+  }>;
   /** New message content */
   newContent: string;
   /** Attachments for the new message */
-  attachments?: ChatAttachment[];
+  attachments?: Array<{
+    type: 'image' | 'file' | 'video';
+    name: string;
+    mimeType: string;
+    data: string;
+  }>;
   /** Temporary model override */
   temporaryModel?: string;
   /** System prompt */
@@ -52,19 +43,4 @@ export interface LLMConfig {
   apiKey: string;
   baseUrl: string;
   modelName?: string;
-  maxRetries?: number;
-  retryDelay?: number;
-  timeout?: number;
-}
-
-/**
- * LLM message format (internal API format)
- */
-export interface LLMMessage {
-  role: ChatRole;
-  content: Array<{
-    type: 'text' | 'image_url';
-    text?: string;
-    image_url?: { url: string };
-  }>;
 }
